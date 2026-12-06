@@ -1,17 +1,13 @@
 import { useEffect } from 'react'
 import { MotionConfig } from 'motion/react'
-import About from './components/About'
-import BackToTop from './components/BackToTop'
 import Contact from './components/Contact'
-import CursorGlow from './components/CursorGlow'
 import Experience from './components/Experience'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import Projects from './components/Projects'
-import ScrollProgress from './components/ScrollProgress'
 import Skills from './components/Skills'
-import TechMarquee from './components/TechMarquee'
+import TrustedBy from './components/TrustedBy'
 import { useTheme } from './hooks/useTheme'
 import { initSmoothScroll } from './lib/smoothScroll'
 
@@ -22,32 +18,26 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip">
-        <a href="#main" className="skip-link">
-          Skip to content
+      <div className="relative min-h-screen overflow-x-clip bg-zinc-50 text-zinc-900 antialiased selection:bg-indigo-500/20 selection:text-indigo-500 dark:bg-zinc-950 dark:text-zinc-100">
+        <a
+          href="#main"
+          className="fixed left-3 top-3 z-[100] -translate-y-24 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-transform focus:translate-y-0"
+        >
+          Lewati ke konten
         </a>
-
-        <ScrollProgress />
-        <CursorGlow />
-        <div
-          aria-hidden="true"
-          className="noise-layer pointer-events-none fixed inset-0 z-[45]"
-        />
 
         <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-        <main id="main" className="relative z-10" tabIndex={-1}>
+        <main id="main" tabIndex={-1}>
           <Hero />
-          <TechMarquee />
-          <About />
-          <Skills />
+          <TrustedBy />
           <Experience />
+          <Skills />
           <Projects />
           <Contact />
         </main>
 
         <Footer />
-        <BackToTop />
       </div>
     </MotionConfig>
   )

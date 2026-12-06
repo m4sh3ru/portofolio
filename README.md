@@ -2,8 +2,9 @@
 
 Website portofolio pribadi untuk **Heru Setyiawan, S.Kom** — Fullstack Web Developer di
 PT. Tri Cipta International (sejak 2016). Dibangun dengan React 19, Vite, Tailwind CSS 4,
-dan Motion, dengan konsep editorial terang–gelap, tipografi display besar, animasi halus,
-dan layout responsif.
+dan Motion, mengikuti desain `template.html`: tema indigo–zinc yang gelap secara default,
+tipografi Plus Jakarta Sans, timeline pengalaman, bento tech stack, filter proyek, modal studi kasus,
+dan formulir kontak.
 
 ## Tech stack
 
@@ -14,7 +15,7 @@ dan layout responsif.
 | Animasi | Motion (`motion/react`) |
 | Smooth scroll | Lenis |
 | Ikon | Lucide React + React Icons |
-| Font | Bricolage Grotesque, Instrument Sans, JetBrains Mono |
+| Font | Plus Jakarta Sans, JetBrains Mono |
 
 ## Menjalankan secara lokal
 
@@ -39,38 +40,67 @@ perlu menyentuh komponen.
 | --- | --- |
 | Nama, gelar, role, perusahaan, email | `site` |
 | Link GitHub / LinkedIn / Instagram | `site.socials` |
-| Angka statistik di hero | `stats` |
-| Skill dan level | `skillGroups` |
-| Riwayat jabatan | `experience.roles` |
+| Hero (badge ketersediaan & paragraf) | `site.availability`, `site.heroIntro` |
+| Riwayat pekerjaan (timeline) | `career` |
+| Tech stack (bento grid) | `techStack.core`, `techStack.growing` |
 | Daftar project | `projects` |
-| Filter kategori project | `projectFilters` |
+| Filter kategori project | `projectFilters` (dikombinasikan dengan `categories` per project) |
+| Trust signal ("Dipercaya oleh") | `trustedBy` |
+
+`category` adalah label utama yang tampil di kartu. Jika satu project memakai lebih dari
+satu teknologi filter, tambahkan `categories`, misalnya:
+
+```js
+{
+  category: 'ExpressJS',
+  categories: ['ExpressJS', 'ReactJS'],
+  // ...
+}
+```
+
+Project tersebut tetap tampil satu kali, tetapi muncul saat filter ExpressJS maupun ReactJS dipilih.
+
+Setiap project juga mendukung field berikut:
+
+- `metrics` — daftar singkat dampak atau fitur utama. Tampil di modal pada bagian **Dampak**.
+- `links.live` — URL aplikasi. Tombol **Kunjungi Situs** tampil di modal.
+- `links.source` — URL source code. Tombol **Lihat Source** hanya tampil jika berbeda dari
+  `links.live`, sehingga tidak ada dua tombol yang mengarah ke URL yang sama.
 
 ### Yang perlu diganti sebelum publish
 
 1. **Email** — `site.email` masih `hello@herusetyiawan.dev`.
 2. **Link sosial** — masih mengarah ke halaman utama GitHub/LinkedIn/Instagram.
-3. **Project** — 6 project di bawah adalah dummy. Ganti judul, deskripsi, `overview`,
-   `highlights`, `tech`, dan isi `links.live` / `links.source` dengan project asli.
-4. **Riwayat jabatan** — periode dan job title di `experience.roles` adalah placeholder
-   yang masuk akal; sesuaikan dengan riwayat sebenarnya.
-5. **Foto & gambar** — lihat bagian berikut.
-6. **URL preview sosial** — setelah punya domain, ganti `og:image` dan `twitter:image`
+3. **Project** — sesuaikan judul, deskripsi, `tech`, `categories`, `metrics`, dan
+   `links.live` / `links.source`.
+4. **Riwayat jabatan** — periode dan job title di `career` adalah placeholder yang masuk
+   akal; sesuaikan dengan riwayat sebenarnya.
+5. **Trust signal** — daftar instansi di `trustedBy` dapat disesuaikan dengan izin penggunaan.
+6. **Foto & gambar** — lihat bagian berikut.
+7. **URL preview sosial** — setelah punya domain, ganti `og:image` dan `twitter:image`
    di `index.html` menjadi URL absolut (mis. `https://domain.com/images/og-image.jpg`).
    Sebagian platform sosial tidak membaca path relatif.
 
 ### Mengganti gambar
 
-Semua gambar ada di `public/images/` dan dipanggil dengan nama file saja (tanpa `/images/`):
+Semua gambar yang dipakai website ada di `public/images/` dan dipanggil dengan nama file saja
+(tanpa `/images/`):
 
 | File | Dipakai untuk |
 | --- | --- |
-| `heru-portrait.jpg` | Foto di hero |
-| `project-*.svg` | Cover project (6 file) |
+| `profil.jpg` | Foto di hero |
+| `*.webp` | Cover masing-masing project (sudah dioptimalkan) |
 | `og-image.jpg` | Gambar preview saat link dibagikan |
 
-Ganti file dengan nama yang sama agar tidak perlu mengubah kode. Untuk cover project,
-disarankan rasio **16:10** (mis. 1600×1000). Foto hero sebaiknya portrait (rasio ±4:5).
-`og-image.jpg` idealnya **1200×630**.
+Cover project memakai **WebP** agar ukurannya kecil. File sumber (PNG) disimpan di
+`image-sources/` dan tidak ikut build. Untuk mengganti cover:
+
+1. Letakkan gambar sumber di `image-sources/`.
+2. Konversi ke WebP dengan lebar maksimal 1600 px (mis. memakai `sharp`).
+3. Simpan hasilnya di `public/images/` dengan nama yang sama seperti di `projects`.
+
+Rasio yang disarankan untuk cover adalah **16:10** (mis. 1600×1000). Foto hero sebaiknya
+portrait (rasio ±4:5), dan `og-image.jpg` idealnya **1200×630**.
 
 ## Deploy
 
@@ -102,21 +132,22 @@ berjalan karena asset menggunakan path relatif.
 ## Struktur singkat
 
 ```
-public/images/          foto, cover project, og image
+public/images/          foto, cover project (WebP), og image
+image-sources/          gambar sumber PNG (tidak ikut build)
 src/
-  components/           Navbar, Hero, About, Skills, Experience,
-                        Projects, ProjectModal, Contact, Footer, dll.
-  components/ui/        Reveal, SectionHeading
+  components/           Navbar, Hero, TrustedBy, Experience (timeline), Skills (tech stack),
+                        Projects, ProjectModal, Contact, Footer, SocialLinks
+  components/ui/        Reveal
   data/portfolio.js     SEMUA KONTEN — edit di sini
   hooks/useTheme.js     dark/light mode (localStorage: hs-theme)
   lib/                  asset helper, Lenis smooth scroll
-  index.css             design token, utilitas animasi
+  index.css             tema Tailwind, grid background, drawer, reduced motion
 ```
 
 ## Catatan
 
 - Form kontak memakai `mailto:` — tidak ada backend, jadi pesan dikirim lewat aplikasi
   email pengunjung. Tidak ada data yang disimpan.
-- Tema default adalah terang; pilihan gelap/terang tersimpan di `localStorage` dengan key
+- Tema default adalah gelap; pilihan gelap/terang tersimpan di `localStorage` dengan key
   `hs-theme`.
 - Hormati preferensi `prefers-reduced-motion`: animasi dikurangi otomatis.

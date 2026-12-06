@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------------
 // SEMUA KONTEN WEBSITE ADA DI FILE INI.
-// Ganti nama, email, link sosial, pengalaman, dan project di sini.
+// Ganti nama, email, link sosial, pengalaman, tech stack, dan project di sini.
 // Setelah edit, jalankan `npm run build` lalu upload folder `dist`.
 // -----------------------------------------------------------------------------
 
@@ -11,14 +11,14 @@ export const site = {
   initials: 'HS',
   role: 'Fullstack Web Developer',
   company: 'PT. Tri Cipta International',
-  startYear: 2016,
+  startYear: 2015,
   location: 'Indonesia',
   timezone: 'GMT+7 (WIB)',
   email: 'hello@herusetyiawan.dev', // ganti dengan email asli
-  availability: 'Open to freelance & full-time',
-  tagline: 'I turn complex requirements into clean, reliable web products.',
-  intro:
-    'Fullstack developer with a decade of hands-on experience building business applications — from database design and Laravel APIs to polished, responsive interfaces.',
+  availability: 'Fullstack Web Developer • Sejak 2015',
+  tagline: 'Mengubah kebutuhan kompleks menjadi produk web yang rapi dan andal.',
+  heroIntro:
+    'Berpengalaman membangun dan memelihara aplikasi web skala perusahaan sejak tahun 2016 hingga sekarang di PT. Tri Cipta International. Menggabungkan ketangguhan backend dengan antarmuka frontend yang modern, cepat, dan responsif.',
   socials: [
     { label: 'GitHub', href: 'https://github.com/', icon: 'github' }, // ganti username
     { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'linkedin' }, // ganti username
@@ -27,232 +27,289 @@ export const site = {
 }
 
 export const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Work', href: '#work' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Pengalaman', href: '#career' },
+  { label: 'Tech Stack', href: '#stack' },
+  { label: 'Proyek', href: '#projects' },
+  { label: 'Kontak', href: '#contact' },
 ]
 
-export const stats = [
-  { value: new Date().getFullYear() - site.startYear, suffix: '+', label: 'Years of experience' },
-  { value: 40, suffix: '+', label: 'Projects delivered' },
-  { value: 8, suffix: '', label: 'Core technologies' },
-]
-
-export const skillGroups = [
+// Trust signal — instansi/organisasi yang menggunakan sistem yang dibangun.
+export const trustedBy = [
   {
-    id: 'backend',
-    index: '01',
-    label: 'Backend',
-    summary: 'The engine room — APIs, business logic, and data modelling.',
-    icon: 'server',
-    skills: [
-      { name: 'Laravel', level: 92, note: 'Advanced' },
-      { name: 'PHP', level: 90, note: 'Advanced' },
-      { name: 'MySQL', level: 86, note: 'Advanced' },
-      { name: 'REST API', level: 82, note: 'Advanced' },
-      { name: 'ExpressJS', level: 58, note: 'Early – mid' },
-    ],
+    name: 'Kementerian Perhubungan RI',
+    initials: 'KP',
+    sector: 'Perizinan & sertifikasi transportasi',
   },
   {
-    id: 'frontend',
-    index: '02',
-    label: 'Frontend',
-    summary: 'Interfaces that stay fast, accessible, and pleasant to use.',
-    icon: 'layout',
-    skills: [
-      { name: 'HTML5', level: 95, note: 'Advanced' },
-      { name: 'CSS3', level: 92, note: 'Advanced' },
-      { name: 'Tailwind CSS', level: 80, note: 'Advanced' },
-      { name: 'JavaScript', level: 72, note: 'Intermediate' },
-      { name: 'ReactJS', level: 48, note: 'Early' },
-    ],
+    name: 'Dinas Perhubungan Jawa Timur',
+    initials: 'DP',
+    sector: 'Pelayaran & angkutan penyeberangan',
   },
   {
-    id: 'workflow',
-    index: '03',
-    label: 'Workflow',
-    summary: 'The habits and tools that keep delivery predictable.',
-    icon: 'workflow',
-    skills: [
-      { name: 'Git & GitHub', level: 82, note: 'Advanced' },
-      { name: 'Deployment & cPanel', level: 78, note: 'Advanced' },
-      { name: 'Agile Collaboration', level: 85, note: 'Advanced' },
-      { name: 'Postman', level: 76, note: 'Intermediate' },
-      { name: 'Vite', level: 62, note: 'Intermediate' },
-    ],
+    name: 'Balai Pengujian Perkeretaapian',
+    initials: 'BP',
+    sector: 'Uji sarana & pembayaran',
+  },
+  {
+    name: 'PT. Tri Cipta International',
+    initials: 'TC',
+    sector: 'Mitra pengembangan',
   },
 ]
 
-// Catatan: jabatan & periode di bawah adalah placeholder yang masuk akal.
-// Sesuaikan dengan riwayat kerja Anda yang sebenarnya.
-export const experience = {
-  company: 'PT. Tri Cipta International',
-  period: '2016 — Present',
-  location: 'Indonesia',
-  summary:
-    'A decade-long journey from maintaining legacy interfaces to architecting fullstack business applications. One company, many products, and a lot of production bugs fixed along the way.',
-  roles: [
+// Urutan dari yang terbaru. `current: true` menandai pekerjaan yang masih aktif.
+export const career = [
+  {
+    period: '2016 – Sekarang',
+    title: 'Fullstack Web Developer',
+    company: 'PT. Tri Cipta International',
+    current: true,
+    description:
+      'Merancang arsitektur aplikasi web terutama untuk perizinan instansi pemerintahan, mengembangkan REST API, mengelola basis data, serta membangun antarmuka pengguna yang responsif dan andal untuk mendukung operasional bisnis perusahaan.',
+  },
+  {
+    period: 'Februari 2015 – Februari 2016',
+    title: 'Web Developer',
+    company: 'CV. Adisatya IT Consultant',
+    current: false,
+    description:
+      'Mengembangkan website perizinan instansi pemerintahan, pemasangan hardware untuk kebutuhan aplikasi, serta melakukan pemeliharaan dan optimalisasi performa aplikasi web sesuai kebutuhan konsultasi TI.',
+  },
+]
+
+// Bento grid tech stack. `accent` dipetakan ke class Tailwind di Skills.jsx.
+export const techStack = {
+  core: [
     {
-      period: '2016 — 2019',
-      title: 'Web Developer',
-      type: 'Full-time',
+      id: 'laravel',
+      name: 'Laravel',
+      badge: 'Core Backend',
+      icon: 'layers',
+      accent: 'red',
+      featured: true,
       description:
-        'Started with the fundamentals: semantic HTML, CSS layouts, JavaScript interactivity, and PHP. Maintained internal tools and learned how real business requirements translate into software.',
-      highlights: [
-        'Built and maintained internal web dashboards used daily by operations teams.',
-        'Improved legacy interfaces with responsive layouts and cleaner CSS architecture.',
-        'Collaborated with senior developers to ship features on schedule.',
-      ],
-      tech: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+        'Framework utama untuk arsitektur MVC, RESTful API, autentikasi aman, manajemen antrean, dan Eloquent ORM berskala enterprise.',
+      tags: ['MVC Architecture', 'RESTful APIs', 'Eloquent ORM'],
     },
     {
-      period: '2019 — 2022',
-      title: 'Fullstack Web Developer',
-      type: 'Full-time',
+      id: 'javascript',
+      name: 'JavaScript',
+      badge: 'Middle',
+      icon: 'js',
+      accent: 'amber',
       description:
-        'Moved into end-to-end delivery. Laravel became my home base for APIs and business logic, while JavaScript and modern CSS shaped the front end.',
-      highlights: [
-        'Delivered Laravel applications with authentication, reporting, and role-based access.',
-        'Designed relational databases and optimised slow queries for day-to-day operations.',
-        'Integrated third-party services and built reusable internal UI components.',
-      ],
-      tech: ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'Tailwind CSS'],
+        'ES6+, asynchronous Fetch API, manipulasi DOM, dan interaktivitas sisi klien yang responsif.',
     },
     {
-      period: '2022 — Present',
-      title: 'Fullstack Web Developer',
-      type: 'Full-time',
+      id: 'html-css',
+      name: 'HTML5 & CSS3',
+      badge: 'UI Core',
+      icon: 'markup',
+      accent: 'sky',
       description:
-        'Focused on building more interactive products: Laravel APIs on the back end, React interfaces on the front, and Express services where a lighter touch fits. Still learning in public.',
-      highlights: [
-        'Building React interfaces backed by Laravel REST APIs.',
-        'Exploring ExpressJS for focused services and integrations.',
-        'Reviewing code, documenting decisions, and helping teammates grow.',
-      ],
-      tech: ['Laravel', 'ReactJS', 'ExpressJS', 'REST API', 'Tailwind CSS'],
+        'Markup semantik ramah SEO, tata letak Grid/Flexbox responsif, dan styling modern berbasis Tailwind CSS.',
+    },
+  ],
+  growing: [
+    {
+      id: 'express',
+      name: 'ExpressJS',
+      subtitle: 'Node.js Backend',
+      badge: 'Early to Mid',
+      icon: 'server',
+      accent: 'emerald',
+      description:
+        'Membangun layanan API ringan, middleware routing, dan microservice asynchronous untuk integrasi sistem yang cepat.',
+    },
+    {
+      id: 'react',
+      name: 'ReactJS',
+      subtitle: 'Component UI',
+      badge: 'Early',
+      icon: 'atom',
+      accent: 'cyan',
+      description:
+        'Pengembangan antarmuka SPA berbasis komponen modular, hooks dasar, serta pengelolaan state yang terstruktur.',
     },
   ],
 }
 
 // Slot project dummy — ganti data, gambar, dan link sesuai project asli.
+// `category` = label utama di kartu. `categories` opsional, dipakai untuk filter
+// jika satu project memakai lebih dari satu teknologi (mis. ExpressJS + ReactJS).
 export const projects = [
   {
-    id: 'nusantara-analytics',
-    title: 'Nusantara Analytics',
-    category: 'Dashboard',
-    year: '2025',
+    id: 'spionam',
+    title: 'SPIONAM (Sistem Perizinan Online Angkutan Darat dan Multimoda)',
+    category: 'Laravel',
+    year: '2019',
     role: 'Fullstack Developer',
-    image: 'project-saas.svg',
+    image: 'spionam.webp',
     description:
-      'A multi-tenant analytics workspace that turns operational data into clear, actionable dashboards. Built to stay fast even when the numbers get heavy.',
-    overview:
-      'Designed the database schema, built the Laravel API, and developed a React dashboard with reusable chart components. Includes role-based access, scheduled reports, and a responsive layout for desktop and tablet.',
-    highlights: [
-      'Custom KPI widgets and filterable reporting',
-      'Role-based access for admins and clients',
-      'Optimised aggregate queries for large datasets',
+      'SPIONAM (Sistem Perizinan Online Angkutan Darat dan Multimoda) adalah aplikasi daring milik Direktorat Jenderal Perhubungan Darat, Kementerian Perhubungan RI, untuk mengurus perizinan angkutan umum serta mengecek legalitas dan uji KIR kendaraan secara online melalui Portal SPIONAM Kementerian Perhubungan.',
+    tech: ['Laravel', 'MySQL', 'Javascript', 'Bootstrap', 'JQuery'],
+    metrics: [
+      'Perizinan angkutan umum daring',
+      'Cek legalitas & uji KIR kendaraan',
+      'Terintegrasi Portal Kemenhub',
     ],
-    tech: ['Laravel', 'ReactJS', 'MySQL', 'Tailwind CSS'],
-    links: { live: '#', source: '#' }, // isi link asli nanti
+    links: { live: 'https://spionam.dephub.go.id', source: 'https://spionam.dephub.go.id' }, // isi link asli nanti
   },
   {
-    id: 'aria-commerce',
-    title: 'Aria Commerce',
-    category: 'E-commerce',
-    year: '2025',
+    id: 'siprajab',
+    title: 'SIPRAJAB (Perizinan Angkutan Jalan)',
+    category: 'Laravel',
+    year: '2020',
     role: 'Fullstack Developer',
-    image: 'project-ecommerce.svg',
+    image: 'siprajab.webp',
     description:
-      'An editorial storefront for a small fashion brand — calm, product-first, and built around a checkout that gets out of the way.',
-    overview:
-      'Implemented the product catalogue, cart, and order flow with Laravel and MySQL, paired with a lightweight JS layer for interactions. The interface was designed mobile-first with a strong focus on product imagery.',
-    highlights: [
-      'Product catalogue with variants and inventory',
-      'Cart and checkout flow with order tracking',
-      'Mobile-first, image-led shopping experience',
+      'SIPRAJAB (Sistem Perizinan Angkutan Jalan) adalah portal resmi SIPRAJAB Kemenhub milik Direktorat Jenderal Perhubungan Darat, Kementerian Perhubungan (Kemenhub), untuk mengajukan perizinan angkutan jalan secara daring dan mengecek keabsahan izin angkutan umum.',
+    tech: ['Laravel', 'JavaScript', 'MySQL', 'Bootstrap', 'JQuery'],
+    metrics: [
+      'Pengajuan izin angkutan jalan daring',
+      'Verifikasi keabsahan izin',
+      'Layanan lintas daerah',
     ],
-    tech: ['Laravel', 'JavaScript', 'MySQL', 'Tailwind CSS'],
-    links: { live: '#', source: '#' },
+    links: { live: 'https://siprajab.dephub.go.id', source: 'https://siprajab.dephub.go.id' },
   },
   {
-    id: 'meridian-group',
-    title: 'Meridian Group',
-    category: 'Corporate',
-    year: '2024',
+    id: 'sisaka',
+    title: 'SISAKA (Sistem Sertifikasi Sarana Perkeretaapian)',
+    category: 'Laravel',
+    year: '2021',
     role: 'Fullstack Developer',
-    image: 'project-corporate.svg',
+    image: 'sisaka.webp',
     description:
-      'A corporate profile and content platform for a growing services group, balancing a serious brand with an approachable tone.',
-    overview:
-      'Built a custom content management layer so the internal team can publish news and pages without touching code. Focused on clear information architecture, performance, and accessibility.',
-    highlights: [
-      'Custom CMS for pages, news, and careers',
-      'Structured content architecture and SEO basics',
-      'Accessible, responsive components',
+      'Pengujian Sarana Perkeretaapian adalah kegiatan yang dilakukan untuk mengetahui kesesuaian antara persyaratan teknis dan kondisi dan fungsi sarana perkeretaapian. Dan adapun output dari Sertifikasi Pengujian Sarana Perkeretaapian adalah Sertifikat Uji Pertama adalah tanda bukti ditetapkannya kelaikan operasi sarana perkeretaapian dan Sertifikat Uji Berkala adalah tanda bukti ditetapkannya kelaikan operasi sarana perkeretaapian setelah memiliki Sertifikat Uji Pertama.',
+    tech: ['Laravel', 'HTML', 'JavaScript', 'Bootstrap', 'JQuery'],
+    metrics: [
+      'Sertifikasi uji pertama & berkala',
+      'Penerbitan sertifikat digital',
+      'Mendukung kelaikan operasi sarana',
     ],
-    tech: ['Laravel', 'HTML', 'CSS', 'JavaScript'],
-    links: { live: '#', source: '#' },
+    links: { live: 'https://sisaka.djka.kemenhub.go.id', source: 'https://sisaka.djka.kemenhub.go.id' },
   },
   {
-    id: 'fleettrack',
-    title: 'FleetTrack',
-    category: 'Web App',
-    year: '2024',
-    role: 'Fullstack Developer',
-    image: 'project-logistics.svg',
-    description:
-      'A fleet and delivery tracking workspace that gives operations teams one clear view of every route and every parcel.',
-    overview:
-      'Combined Laravel with a small Express service for location events, then surfaced everything in a real-time React dashboard. Built for quick scanning: statuses, exceptions, and route progress at a glance.',
-    highlights: [
-      'Live delivery status and route progress',
-      'Exception flags and operational reporting',
-      'Express service for GPS event ingestion',
-    ],
-    tech: ['Laravel', 'ExpressJS', 'ReactJS', 'MySQL'],
-    links: { live: '#', source: '#' },
-  },
-  {
-    id: 'kasirku-pos',
-    title: 'KasirKu POS',
-    category: 'Web App',
+    id: 'uji-sarana-perkerataapian-blu',
+    title: 'Sistem Uji Sarana Perkeretaapian BLU',
+    category: 'Laravel',
     year: '2023',
     role: 'Fullstack Developer',
-    image: 'project-pos.svg',
+    image: 'ujisarana.webp',
     description:
-      'A point-of-sale and inventory app for small retail teams. Fast to learn, forgiving under pressure, and usable on a tablet.',
-    overview:
-      'Built the transaction flow, stock movements, and daily reports with Laravel. The front end is a touch-friendly React interface designed around the rhythm of a busy counter.',
-    highlights: [
-      'Touch-friendly sales and checkout flow',
-      'Stock adjustments and low-stock alerts',
-      'Daily sales recap and printable reports',
+      'Sistem untuk melakukan pengecekan dan verifikasi persyaratan pengajuan Uji Kelayakan Sarana Perkeretaapian oleh Badan Layanan Umum (BLU).',
+    tech: ['Laravel', 'HTML', 'JavaScript', 'Bootstrap', 'JQuery'],
+    metrics: [
+      'Verifikasi persyaratan uji',
+      'Alur layanan BLU terpusat',
+      'Pengecekan dokumen digital',
     ],
-    tech: ['Laravel', 'ReactJS', 'MySQL', 'Tailwind CSS'],
-    links: { live: '#', source: '#' },
+    links: { live: 'https://ujidjka.kemenhub.go.id/ujisarana/public', source: 'https://ujidjka.kemenhub.go.id/ujisarana/public' },
   },
   {
-    id: 'payflow',
-    title: 'PayFlow',
-    category: 'Dashboard',
+    id: 'hub-payment-blu',
+    title: 'HUB PAYMENT BLU (Payment Gateway)',
+    category: 'Laravel',
     year: '2023',
     role: 'Fullstack Developer',
-    image: 'project-fintech.svg',
+    image: 'hubpayment.webp',
     description:
-      'A mobile-first payments dashboard concept for tracking balances, spending, and transfers in one calm interface.',
-    overview:
-      'A front-end exploration of a fintech product: React components, an Express REST API, and a design system built to make dense financial data feel simple. Mobile-first from the first sketch.',
-    highlights: [
-      'Balance, spending, and transfer views',
-      'Reusable React component system',
-      'REST endpoints built with ExpressJS',
+      'Sistem yang digunakan sebagai pengelola keuangan/pembayaran yang terpusat untuk sistem pengujian sarana perkeretaapian BLU.',
+    tech: ['Laravel', 'HTML', 'JavaScript', 'Bootstrap', 'JQuery'],
+    metrics: [
+      'Pembayaran terpusat',
+      'Rekonsiliasi transaksi',
+      'Integrasi dengan sistem uji',
     ],
-    tech: ['ReactJS', 'ExpressJS', 'REST API', 'Tailwind CSS'],
-    links: { live: '#', source: '#' },
+    links: { live: 'https://ujidjka.kemenhub.go.id/paymentbalaiuji/public', source: 'https://ujidjka.kemenhub.go.id/paymentbalaiuji/public' },
+  },
+  {
+    id: 'sipantas',
+    title: 'SIPANTAS (Sistem perizinan penomoran sarana perkeretaapian)',
+    category: 'Laravel',
+    year: '2023',
+    role: 'Fullstack Developer',
+    image: 'sipantas.webp',
+    description:
+      'Sistem perizinan untuk melakukan pengajuan penomoran terhadap sarana perkeretaapian.',
+    tech: ['Laravel', 'HTML', 'JavaScript', 'Bootstrap', 'JQuery'],
+    metrics: [
+      'Pengajuan penomoran sarana',
+      'Verifikasi data sarana',
+      'Proses perizinan daring',
+    ],
+    links: { live: 'https://sarana.djka.kemenhub.go.id/sipantas/public', source: 'https://sarana.djka.kemenhub.go.id/sipantas/public' },
+  },
+  {
+    id: 'non-core',
+    title: 'SEWA ASET NON CORE (Sistem Sewa Aset Balai Pengujian Perkeretaapian)',
+    category: 'Laravel',
+    year: '2026',
+    role: 'Fullstack Developer',
+    image: 'noncore.webp',
+    description:
+      'Sistem perizinan untuk melakukan pengajuan sewa aset sarana yang ada di Balai Pengujian Perkeretaapian.',
+    tech: ['Laravel', 'HTML', 'JavaScript', 'Bootstrap', 'JQuery'],
+    metrics: [
+      'Pengajuan sewa aset',
+      'Katalog aset Balai Pengujian',
+      'Alur persetujuan terstruktur',
+    ],
+    links: { live: 'https://ujidjka.kemenhub.go.id/noncore/public', source: 'https://ujidjka.kemenhub.go.id/noncore/public' },
+  },
+  {
+    id: 'siapol',
+    title: 'SIAPOL (Perizinan dan Pelaporan Bidang Pelayaran)',
+    category: 'Laravel',
+    year: '2025',
+    role: 'Fullstack Developer',
+    image: 'siapol.webp',
+    description:
+      'SIAPOL adalah layanan perizinan dan pelaporan usaha bidang pelayaran milik Dinas Perhubungan Provinsi Jawa Timur',
+    tech: ['Laravel', 'HTML', 'JavaScript', 'Bootstrap', 'JQuery'],
+    metrics: [
+      'Perizinan usaha pelayaran',
+      'Pelaporan berkala daring',
+      'Layanan Dishub Jawa Timur',
+    ],
+    links: { live: 'https://siapol.dishub.jatimprov.go.id', source: 'https://siapol.dishub.jatimprov.go.id' },
+  },
+  {
+    id: 'pms',
+    title: 'PMS (Sistem Informasi Ruang Kapal)',
+    category: 'Laravel + ReactJS',
+    categories: ['Laravel', 'ReactJS'],
+    year: '2026',
+    role: 'Fullstack Developer',
+    image: 'pms.webp',
+    description:
+      'PMS adalah sistem informasi yang menampilkan ketersediaan ruang kapal pada setiap angkutan penyeberangan (kapal) yang terdaftar pada wilayah Dinas Perhubungan Provinsi Jawa Timur.',
+    tech: ['Laravel', 'InertiaJS', 'ReactJS', 'HTML', 'TypeScript', 'TailwindCSS'],
+    metrics: [
+      'Informasi ketersediaan ruang kapal',
+      'Data angkutan penyeberangan',
+      'Pemantauan ruang kapal',
+    ],
+    links: { live: 'https://pms.tricipta.com', source: 'https://pms.tricipta.com' },
+  },
+  {
+    id: 'cbtv2',
+    title: 'CBT v.2 (Computer Based Test)',
+    category: 'ExpressJS + ReactJS',
+    categories: ['ExpressJS', 'ReactJS'],
+    year: '2026',
+    role: 'Fullstack Developer',
+    image: 'cbt-v2.webp',
+    description:
+      'CBT v.2 (Computer Based Test) adalah sistem ujian berbasis komputer untuk membuat, menjadwalkan, dan menilai ujian secara otomatis, lengkap dengan manajemen bank soal dan hasil ujian.',
+    tech: ['ExpressJS', 'ReactJS', 'HTML', 'TypeScript', 'TailwindCSS'],
+    metrics: [
+      'Ujian berbasis komputer',
+      'Manajemen bank soal',
+      'Penilaian otomatis',
+    ],
+    links: { live: 'https://cbtv2.tricipta.com', source: 'https://cbtv2.tricipta.com' },
   },
 ]
 
-export const projectFilters = ['All', 'Dashboard', 'Web App', 'E-commerce', 'Corporate']
+export const projectFilters = ['All', 'Laravel', 'ReactJS', 'ExpressJS']

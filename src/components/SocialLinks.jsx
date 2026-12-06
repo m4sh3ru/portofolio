@@ -11,7 +11,6 @@ export default function SocialLinks({
   className = '',
   itemClassName = '',
   iconClassName = 'size-4',
-  invert = false,
 }) {
   return (
     <div className={`flex items-center gap-2 ${className}`}>
@@ -25,11 +24,7 @@ export default function SocialLinks({
             target="_blank"
             rel="noreferrer noopener"
             aria-label={social.label}
-            className={`grid size-10 place-items-center rounded-full border transition-all duration-300 hover:-translate-y-0.5 ${
-              invert
-                ? 'border-on-accent/25 bg-on-accent/5 text-on-accent/75 hover:border-on-accent/60 hover:bg-on-accent hover:text-accent'
-                : 'border-line bg-transparent text-muted hover:border-accent/60 hover:bg-accent hover:text-on-accent'
-            } ${itemClassName}`}
+            className={`grid place-items-center rounded-xl border border-zinc-200 text-zinc-500 transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-600 hover:text-white dark:border-zinc-800 dark:text-zinc-400 ${itemClassName}`}
           >
             <Icon className={iconClassName} aria-hidden="true" />
           </a>

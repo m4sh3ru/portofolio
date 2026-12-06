@@ -3,14 +3,14 @@ import { useEffect, useState } from 'react'
 const THEME_KEY = 'hs-theme'
 
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'light'
+  if (typeof window === 'undefined') return 'dark'
   try {
     const saved = window.localStorage.getItem(THEME_KEY)
     if (saved === 'light' || saved === 'dark') return saved
   } catch {
     /* storage may be unavailable */
   }
-  return 'light'
+  return 'dark'
 }
 
 export function useTheme() {
@@ -25,7 +25,7 @@ export function useTheme() {
       /* ignore */
     }
     const meta = document.querySelector('meta[name="theme-color"]')
-    meta?.setAttribute('content', theme === 'light' ? '#f2efe8' : '#0d0d0c')
+    meta?.setAttribute('content', theme === 'light' ? '#fafafa' : '#09090b')
   }, [theme])
 
   const toggleTheme = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))

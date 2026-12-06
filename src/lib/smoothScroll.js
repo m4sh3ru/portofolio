@@ -32,11 +32,12 @@ export function scrollToId(id) {
   if (!target) return
 
   if (lenis) {
-    lenis.scrollTo(target, { offset: -84, duration: 1.2 })
+    // Let CSS `scroll-margin-top` handle the fixed header offset.
+    lenis.scrollTo(target, { offset: 0, duration: 1.2 })
     return
   }
 
-  const top = target.getBoundingClientRect().top + window.scrollY - 84
+  const top = target.getBoundingClientRect().top + window.scrollY - 88
   window.scrollTo({ top, behavior: 'smooth' })
 }
 

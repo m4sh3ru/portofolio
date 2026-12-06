@@ -1,49 +1,23 @@
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'motion/react'
-import { ArrowUpRight, Check, ExternalLink, X } from 'lucide-react'
+import { Check, Code2, ExternalLink, TrendingUp, X } from 'lucide-react'
 import { asset } from '../lib/asset'
 import { setScrollLocked } from '../lib/smoothScroll'
 
-function LinkOrSoon({ href, children, icon: Icon, primary = false }) {
-  const disabled = !href || href === '#'
-
-  if (disabled) {
-    return (
-      <span className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-[11px] font-medium text-muted/60">
-        {children}
-        <span className="rounded-full bg-line px-1.5 py-0.5 font-mono text-[7px] uppercase tracking-[0.1em]">
-          soon
-        </span>
-      </span>
-    )
-  }
-
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer noopener"
-      className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[11px] font-semibold transition-colors duration-300 ${
-        primary
-          ? 'bg-ink text-bg hover:bg-accent hover:text-on-accent'
-          : 'border border-line text-ink hover:border-ink'
-      }`}
-    >
-      {children}
-      <Icon className="size-3.5" aria-hidden="true" />
-    </a>
-  )
-}
-
 export default function ProjectModal({ project, onClose }) {
+  const categories = project.categories ?? [project.category]
+  const { live, source } = project.links ?? {}
+  const showSource = Boolean(source && source !== live)
+
   useEffect(() => {
     setScrollLocked(true)
+
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose()
     }
-    window.addEventListener('keydown', onKeyDown)
 
+    window.addEventListener('keydown', onKeyDown)
     return () => {
       setScrollLocked(false)
       window.removeEventListener('keydown', onKeyDown)
@@ -52,143 +26,169 @@ export default function ProjectModal({ project, onClose }) {
 
   return createPortal(
     <motion.div
-      className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.25 }}
     >
       <motion.button
         type="button"
-        aria-label="Close case study"
+        aria-label="Tutup detail proyek"
         onClick={onClose}
-        className="absolute inset-0 h-full w-full cursor-default bg-black/65 backdrop-blur-md"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
         tabIndex={-1}
+        className="absolute inset-0 h-full w-full cursor-default bg-zinc-950/70 backdrop-blur-sm"
       />
 
       <motion.div
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        initial={{ opacity: 0, y: 32, scale: 0.985 }}
+        initial={{ opacity: 0, y: 18, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 24, scale: 0.985 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 flex max-h-[93dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[2rem] border border-line bg-bg shadow-[0_50px_120px_-40px_rgba(0,0,0,0.7)] sm:max-h-[88dvh] sm:rounded-[2rem]"
+        exit={{ opacity: 0, y: 12, scale: 0.98 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900"
+        data-lenis-prevent
       >
         <button
           type="button"
           onClick={onClose}
           autoFocus
-          aria-label="Close case study"
-          className="absolute right-3 top-3 z-30 grid size-10 place-items-center rounded-full border border-line bg-bg/85 text-ink backdrop-blur-md transition-all duration-300 hover:rotate-90 hover:border-accent hover:bg-accent hover:text-on-accent sm:right-4 sm:top-4"
+          aria-label="Tutup detail proyek"
+          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-zinc-950/70 text-white backdrop-blur-md transition-colors hover:bg-zinc-900"
         >
-          <X className="size-4" aria-hidden="true" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <div className="overflow-y-auto overscroll-contain" data-lenis-prevent>
-          <div className="grid md:grid-cols-[1fr_1.05fr]">
-            <div className="relative flex min-h-[240px] flex-col justify-between gap-6 overflow-hidden border-b border-line bg-bg-soft p-5 sm:min-h-[300px] sm:p-7 md:min-h-full md:border-b-0 md:border-r">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_85%)]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -right-16 -top-16 size-64 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_70%)]"
-              />
+        <div className="h-56 w-full overflow-hidden bg-zinc-100 sm:h-64 dark:bg-zinc-950">
+          <img
+            src={asset(project.image)}
+            alt={`Pratinjau antarmuka ${project.title}`}
+            className="h-full w-full object-cover"
+            width="1600"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
 
-              <p className="relative mb-4 font-mono text-[8px] uppercase tracking-[0.18em] text-muted">
-                Interface preview
-              </p>
-              <img
-                src={asset(project.image)}
-                alt={`${project.title} — ${project.category} interface preview`}
-                className="relative w-full rounded-xl border border-line shadow-[0_30px_60px_-34px_var(--shadow-color)]"
-              />
-              <div className="relative mt-4 flex items-center justify-between gap-3">
-                <span className="rounded-full border border-line bg-bg/60 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-muted backdrop-blur-sm">
-                  {project.category}
-                </span>
-                <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-muted">
-                  {project.year} · {project.tech.length} tools
-                </span>
+        <div className="p-6 sm:p-8">
+          <div className="mb-2 flex flex-wrap items-center gap-3">
+            {categories.map((category) => (
+              <span
+                key={category}
+                className="rounded-lg bg-indigo-500/10 px-2.5 py-1 font-mono text-xs font-medium text-indigo-600 dark:text-indigo-400"
+              >
+                {category}
+              </span>
+            ))}
+            <span className="font-mono text-xs text-zinc-500">{project.year}</span>
+            <span className="font-mono text-xs text-zinc-500">• {project.role}</span>
+          </div>
+
+          <h3
+            id="project-modal-title"
+            className="text-2xl font-bold text-zinc-900 dark:text-white"
+          >
+            {project.title}
+          </h3>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            {project.description}
+          </p>
+
+          {project.metrics?.length ? (
+            <div className="mt-6">
+              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                Dampak
+              </h4>
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                {project.metrics.map((metric) => (
+                  <div
+                    key={metric}
+                    className="flex items-start gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-sm leading-relaxed text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                  >
+                    <TrendingUp
+                      className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400"
+                      aria-hidden="true"
+                    />
+                    <span>{metric}</span>
+                  </div>
+                ))}
               </div>
             </div>
+          ) : null}
 
-            <div className="p-6 pt-8 sm:p-8 md:p-9">
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-accent-strong">
-                Selected work · {project.year}
-              </p>
-              <h3
-                id="project-modal-title"
-                className="mt-3 text-balance font-display text-[clamp(1.9rem,4vw,2.6rem)] font-semibold leading-[0.98] tracking-[-0.05em]"
-              >
-                {project.title}
-              </h3>
-              <p className="mt-4 text-[13px] leading-relaxed text-muted sm:text-sm">
-                {project.description}
-              </p>
-
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-line bg-surface/60 p-3.5">
-                  <p className="font-mono text-[7px] uppercase tracking-[0.16em] text-muted">Role</p>
-                  <p className="mt-1.5 text-xs font-medium">{project.role}</p>
-                </div>
-                <div className="rounded-xl border border-line bg-surface/60 p-3.5">
-                  <p className="font-mono text-[7px] uppercase tracking-[0.16em] text-muted">Year</p>
-                  <p className="mt-1.5 text-xs font-medium">{project.year}</p>
-                </div>
-              </div>
-
-              <div className="mt-7">
-                <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-muted">
-                  The build
-                </p>
-                <p className="mt-3 text-[13px] leading-relaxed text-muted">{project.overview}</p>
-              </div>
-
-              <ul className="mt-5 space-y-2.5">
+          {project.highlights?.length ? (
+            <div className="mt-6">
+              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                Sorotan
+              </h4>
+              <ul className="mt-2 space-y-2">
                 {project.highlights.map((highlight) => (
-                  <li key={highlight} className="flex items-start gap-2.5 text-[13px] text-ink/85">
-                    <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-accent/10 text-accent-strong">
-                      <Check className="size-2.5" aria-hidden="true" />
+                  <li
+                    key={highlight}
+                    className="flex items-start gap-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
+                  >
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                      <Check className="h-2.5 w-2.5" aria-hidden="true" />
                     </span>
-                    <span className="leading-relaxed">{highlight}</span>
+                    {highlight}
                   </li>
                 ))}
               </ul>
+            </div>
+          ) : null}
 
-              <p className="mt-6 font-mono text-[8px] uppercase leading-relaxed tracking-[0.14em] text-muted">
-                {project.tech.join(' / ')}
-              </p>
-
-              <div className="mt-7 rounded-xl border border-dashed border-line p-4">
-                <p className="font-mono text-[7px] uppercase tracking-[0.16em] text-muted">
-                  Work in progress
-                </p>
-                <p className="mt-2 text-[11px] leading-relaxed text-muted/80">
-                  This case study is a placeholder. Replace the content and artwork in{' '}
-                  <code className="rounded bg-line/60 px-1 py-0.5 font-mono text-[10px] text-ink/80">
-                    src/data/portfolio.js
-                  </code>
-                  .
-                </p>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <LinkOrSoon href={project.links?.live} icon={ExternalLink} primary>
-                  Live demo
-                </LinkOrSoon>
-                <LinkOrSoon href={project.links?.source} icon={ArrowUpRight}>
-                  Source
-                </LinkOrSoon>
-              </div>
+          <div className="mt-6">
+            <h4 className="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              Teknologi
+            </h4>
+            <div className="flex flex-wrap gap-2">
+              {project.tech.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-lg border border-zinc-200 bg-white px-3 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
           </div>
+
+          {live || showSource ? (
+            <div className="mt-8 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+              <div className="flex flex-wrap gap-3">
+                {live ? (
+                  <a
+                    href={live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-indigo-500"
+                  >
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    Kunjungi Situs
+                  </a>
+                ) : null}
+                {showSource ? (
+                  <a
+                    href={source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-800 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
+                  >
+                    <Code2 className="h-4 w-4" aria-hidden="true" />
+                    Lihat Source
+                  </a>
+                ) : null}
+              </div>
+              {live?.includes('.go.id') ? (
+                <p className="mt-3 text-xs leading-relaxed text-zinc-500">
+                  Situs instansi pemerintah — akses dapat dibatasi pada jaringan tertentu.
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </motion.div>
     </motion.div>,
