@@ -7,7 +7,6 @@ import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
-import TrustedBy from './components/TrustedBy'
 import { useTheme } from './hooks/useTheme'
 import { initSmoothScroll } from './lib/smoothScroll'
 
@@ -30,7 +29,6 @@ export default function App() {
 
         <main id="main" tabIndex={-1}>
           <Hero />
-          <TrustedBy />
           <Experience />
           <Skills />
           <Projects />

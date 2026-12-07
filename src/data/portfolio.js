@@ -33,30 +33,6 @@ export const navLinks = [
   { label: 'Kontak', href: '#contact' },
 ]
 
-// Trust signal — instansi/organisasi yang menggunakan sistem yang dibangun.
-export const trustedBy = [
-  {
-    name: 'Kementerian Perhubungan RI',
-    initials: 'KP',
-    sector: 'Perizinan & sertifikasi transportasi',
-  },
-  {
-    name: 'Dinas Perhubungan Jawa Timur',
-    initials: 'DP',
-    sector: 'Pelayaran & angkutan penyeberangan',
-  },
-  {
-    name: 'Balai Pengujian Perkeretaapian',
-    initials: 'BP',
-    sector: 'Uji sarana & pembayaran',
-  },
-  {
-    name: 'PT. Tri Cipta International',
-    initials: 'TC',
-    sector: 'Mitra pengembangan',
-  },
-]
-
 // Urutan dari yang terbaru. `current: true` menandai pekerjaan yang masih aktif.
 export const career = [
   {
